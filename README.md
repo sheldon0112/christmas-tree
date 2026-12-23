@@ -50,6 +50,5 @@ npm run preview
 
 ## 来源与致谢
 
-本项目基于 [moleculemmeng020425/christmas-tree](https://github.com/moleculemmeng020425/christmas-tree) 二次开发。原项目 README 标注 MIT License。此版本将照片装饰改为星光，增加了冬夜场景、主题切换、双手比心和音乐互动。
 
 极光背景取自提供的 ASTRAL NOËL 参考页面。八音盒配乐由 OpenAI Sound 生成，提示音从配乐中截取。
