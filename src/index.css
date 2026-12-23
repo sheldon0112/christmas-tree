@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #020510;
+  color: #eef6ff;
+  font:
+    12px 'PingFang SC',
+    sans-serif;
+}
+.tree {
+  height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.tree::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #030714;
+  background-blend-mode: screen;
+  filter: hue-rotate(var(--hue));
+  transition: filter 1.5s;
+  background-image: url('/aurora.jpg');
+  background-position: center;
+  background-size: cover;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-height: min(100dvh, 184vw);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, black 8% 92%, transparent);
+  cursor: grab;
+}
+.scene:active {
+  cursor: grabbing;
+}
+h1 {
+  position: absolute;
+  pointer-events: none;
+  top: 6%;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  font:
+    400 clamp(32px, 6.4vmin, 72px) 'Snell Roundhand',
+    'Apple Chancery',
+    cursive;
+  color: #ffe3a1;
+  text-shadow:
+    0 0 18px #ffd98a99,
+    0 2px 8px #091024;
+}
+h1 span {
+  white-space: pre;
+  display: inline-block;
+  animation: write 0.32s ease-out both;
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 115% 0 -25%);
+    transform: translateY(3px);
+  }
+  to {
+    clip-path: inset(0 -30% 0 -25%);
+    transform: none;
+  }
+}
+h1 b {
+  display: inline-block;
+  margin-left: 0.45em;
+  font:
+    0.4em Georgia,
+    serif;
+  animation: twinkle 1.3s 1.6s infinite alternate both;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.extras {
+  display: flex;
+  gap: inherit;
+}
+.extras button:first-child::before {
+  content: '✦';
+  color: var(--accent);
+  margin-right: 6px;
+}
+.controls {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: 24px;
+  display: flex;
+  gap: 10px;
+  transition: opacity 0.4s;
+}
+.controls.idle:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+button {
+  background: #070e1e91;
+  border: 1px solid #b4d7ff42;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0 18px;
+  min-height: 42px;
+  font: inherit;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed='true'] {
+  background: #10284abb;
+  border-color: #8adfff;
+}
+button:focus-visible {
+  outline: 2px solid #6ce5ff;
+  outline-offset: 4px;
+}
+.ignite {
+  white-space: nowrap;
+  border-color: #ffe4ae99;
+  background: linear-gradient(135deg, #0e1c38bb, #1a2c4e99);
+  box-shadow:
+    0 0 28px #84d2ff59,
+    0 0 54px #ffd48642,
+    inset 0 1px #ffffff47;
+}
+.ignite::before,
+.ignite::after {
+  content: '✦';
+  color: #ffd98a;
+  margin: 0 10px;
+  text-shadow: 0 0 10px #ffcf76;
+}
+@media (max-width: 720px) {
+  .controls {
+    right: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 24px);
+  }
+  .extras {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .extras button {
+    padding-inline: 8px;
+  }
+  h1 {
+    top: 5%;
+    font-size: clamp(26px, 7vw, 32px);
+  }
+  button {
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 500px) {
+  h1 {
+    top: 12%;
+    font-size: 25px;
+  }
+  .controls {
+    bottom: 8px;
+  }
+}
